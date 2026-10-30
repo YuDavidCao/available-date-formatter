@@ -324,7 +324,15 @@ export default function App() {
           </label>
         </div>
         <p className="mt-6 font-mono text-[11px] text-soft">
-          Times live in the link itself. Nothing is uploaded.
+          Times live in the link itself. Nothing is uploaded.{' '}
+          <a
+            href="https://github.com/YuDavidCao/available-date-formatter"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline decoration-rule underline-offset-4 transition-colors hover:text-ink hover:decoration-mark"
+          >
+            Source on GitHub
+          </a>
         </p>
       </section>
       </main>
