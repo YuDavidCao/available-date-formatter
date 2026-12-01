@@ -1,22 +1,52 @@
 ---
 import App from '../App'
 import '../index.css'
+
+const name = 'Available Date Formatter'
+const title = `${name}: share when you're free`
+const description =
+  "Mark when you're free on a week grid, then copy it as text, an image, a link, or a calendar file."
+const url = new URL('/', Astro.site).href
+const image = new URL('/og.png', Astro.site).href
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name,
+  url,
+  description,
+  applicationCategory: 'UtilitiesApplication',
+  operatingSystem: 'Any',
+  browserRequirements: 'Requires JavaScript',
+  isAccessibleForFree: true,
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+}
 ---
 
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link
-      rel="icon"
-      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🗓️</text></svg>"
-    />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Availability</title>
-    <meta
-      name="description"
-      content="Mark when you're free on a week grid, then copy it as text, an image, a link, or a calendar file."
-    />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={url} />
+    <meta name="theme-color" content="#fbfaf8" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="A week grid with free times marked in blue and busy times struck out." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -26,6 +56,20 @@ import '../index.css'
   </head>
   <body>
     <!-- ponytail: client:only — App reads window.location.hash at module scope, so it can't prerender -->
-    <App client:only="react" />
+    <App client:only="react">
+      <!-- Static copy for crawlers and the moment before the app loads; mirrors App's header to keep the swap quiet. -->
+      <div slot="fallback" class="mx-auto w-full max-w-[58rem] px-5 py-12 sm:px-8 sm:py-16">
+        <header class="border-b border-rule pb-4">
+          <div class="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+            <h1 class="font-serif text-[27px] leading-none">Availability</h1>
+            <p class="font-mono text-[11px] text-soft">Drag the grid, copy the message.</p>
+          </div>
+        </header>
+        <main class="mt-10 font-serif text-[19px] text-soft italic">
+          <p>{description} Times live in the link itself. Nothing is uploaded.</p>
+          <noscript><p class="mt-4">This tool needs JavaScript to run.</p></noscript>
+        </main>
+      </div>
+    </App>
   </body>
 </html>
